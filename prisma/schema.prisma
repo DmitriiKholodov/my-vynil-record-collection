@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Record {
+  id           String    @id @default(uuid(4)) @db.Uuid
+  name         String    @db.VarChar(200)
+  author       String    @db.VarChar(200)
+  label        String    @db.VarChar(100)
+  cover        String    @db.VarChar(500)
+  description  String    @db.VarChar(500)
+  releaseDate  DateTime  @map("release_date") @db.Date
+
+  @@map("record")
+}
